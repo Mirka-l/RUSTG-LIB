@@ -50,6 +50,10 @@ pub mod poissonnoise;
 pub mod redis_pubsub;
 #[cfg(feature = "redis_reliablequeue")]
 pub mod redis_reliablequeue;
+// SS220 EDIT START
+#[cfg(feature = "regexp")]
+pub mod regexp;
+// SS220 EDIT END
 #[cfg(feature = "sanitize")]
 pub mod sanitize;
 #[cfg(feature = "sound_len")]
@@ -60,6 +64,10 @@ pub mod sql;
 pub mod time;
 #[cfg(feature = "toml")]
 pub mod toml;
+// SS220 EDIT START
+#[cfg(feature = "transliteration")]
+pub mod transliteration;
+// SS220 EDIT END
 #[cfg(feature = "unzip")]
 pub mod unzip;
 #[cfg(feature = "url")]

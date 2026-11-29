@@ -82,6 +82,11 @@ qrcode = { version = "0.14.1", optional = true, features = ["image", "svg"]}
 zeroize = { version = "1.9", optional = true }
 iconforge = { version = "1.0.3", optional = true, features = ["spritesheet", "gags"] }
 
+# SS220 dependencies
+regex = { version = "1.10.4", optional = true }
+regex-cache = { version = "0.2.1", optional = true }
+translit = { version = "0.6", optional = true }
+
 [features]
 default = [
     "acreplace",
@@ -105,7 +110,9 @@ default = [
     "time",
     "toml",
     "url",
-    "uuid"
+    "uuid",
+    "transliteration",
+    "regexp"
 ]
 
 all = [
@@ -138,6 +145,8 @@ all = [
     "redis_reliablequeue",
     "unzip",
     "worleynoise",
+    "regexp",
+    "transliteration",
 ]
 
 # default features
@@ -146,7 +155,6 @@ batchnoise = ["dbpnoise"]
 cave_system_generator = ["rand", "rayon", "serde", "serde_json"]
 cellularnoise = ["rand", "rayon"]
 dmi = ["dep:dmi", "png", "image", "qrcode", "serde_repr"]
-file = []
 git = ["gix", "chrono"]
 hash = [
     "base32",
@@ -193,7 +201,10 @@ rustls_tls = ["mysql/default-rust", "mysql/rustls-tls-ring"]
 jobs = ["flume"]
 allow_non_32bit = []
 
+# SS220 features
+file = ["base64"]
+regexp = ["regex", "regex-cache"]
+transliteration = ["translit"]
+
 [dev-dependencies]
 regex = "1"
-
-
