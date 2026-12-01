@@ -16,6 +16,16 @@ byond_fn!(fn file_write(data, path) {
     write(data, path).err()
 });
 
+// SS220 EDIT START
+byond_fn!(fn file_write_b64(data, path, ...rest) {
+    let mut should_decode_b64 = false;
+    if rest.first().map(|x| &**x) == Some("true") {
+        should_decode_b64 = true;
+    }
+    write(data, path, should_decode_b64).err()
+});
+// SS220 EDIT END
+
 byond_fn!(fn file_append(data, path) {
     append(data, path).err()
 });
