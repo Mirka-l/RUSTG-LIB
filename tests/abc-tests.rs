@@ -21,7 +21,7 @@ fn are_captures_sorted(matches: CaptureMatches, context: &str) -> Result<(), Str
 #[test]
 fn test_readme() -> Result<(), String> {
     let readme = std::fs::read_to_string("README.md").unwrap();
-    let blocksre = RegexBuilder::new(r"^The default features are:\r?\n((:?^.+?\r?\n)*)\r?\nAdditional features are:\r?\n((:?^.+?\r?\n)*)\r?\n### SS220 features are:\r?\n((:?^.+?\r?\n)*)").multi_line(true).build().unwrap();
+    let blocksre = RegexBuilder::new(r"^The default features are:\r?\n((:?^.+?\r?\n)*)\r?\nAdditional features are:\r?\n((:?^.+?\r?\n)*)\r?\nSS220 features are:\r?\n((:?^.+?\r?\n)*)").multi_line(true).build().unwrap();
     let linesre = RegexBuilder::new(r"^\*(.+?)$")
         .multi_line(true)
         .build()
