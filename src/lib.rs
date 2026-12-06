@@ -50,7 +50,7 @@ pub mod poissonnoise;
 pub mod redis_pubsub;
 #[cfg(feature = "redis_reliablequeue")]
 pub mod redis_reliablequeue;
-// SS220 EDIT START
+// SS220 EDIT START - Regexp and transliteration
 #[cfg(feature = "regexp")]
 pub mod regexp;
 // SS220 EDIT END
@@ -64,7 +64,7 @@ pub mod sql;
 pub mod time;
 #[cfg(feature = "toml")]
 pub mod toml;
-// SS220 EDIT START
+// SS220 EDIT START - Regexp and transliteration
 #[cfg(feature = "transliteration")]
 pub mod transliteration;
 // SS220 EDIT END

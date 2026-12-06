@@ -17,7 +17,7 @@ byond_fn!(fn file_write(data, path) {
     write(data, path).err()
 });
 
-// SS220 EDIT START
+// SS220 EDIT START - Regexp and transliteration
 byond_fn!(fn file_write_b64(data, path, ...rest) {
     let mut should_decode_b64 = false;
     if rest.first().map(|x| &**x) == Some("true") {
@@ -76,7 +76,7 @@ fn write(data: &str, path: &str) -> Result<usize> {
     Ok(data.len())
 }
 
-// SS220 EDIT START
+// SS220 EDIT START - Regexp and transliteration
 fn write_b64(data: &str, path: &str, base64decode: bool) -> Result<usize> {
     let path: &std::path::Path = path.as_ref();
     if let Some(parent) = path.parent() {

@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::io::Write;
 use std::time::Duration;
+use ureq::OrAnyStatus; // SS220 EDIT - for or_any_status()
 
 // ----------------------------------------------------------------------------
 // Interface
@@ -105,6 +106,7 @@ fn construct_request(
         _ => HTTP_CLIENT.get(url),
     }
     .set("User-Agent", &format!("{PKG_NAME}/{VERSION}"));
+    .timeout(Duration::from_secs(30)); // SS220 EDIT - add timer (30 sec)
 
     let mut final_body = body.as_bytes().to_vec();
 
@@ -136,7 +138,7 @@ fn construct_request(
 }
 
 fn submit_request(prep: RequestPrep) -> Result<String> {
-    let response = prep.req.send_bytes(&prep.body).map_err(Box::new)?;
+    let response = prep.req.send_bytes(&prep.body).or_any_status()?; // SS220 EDIT - replacing map_err() with or_any_status()
 
     let body;
     let mut resp = Response {
