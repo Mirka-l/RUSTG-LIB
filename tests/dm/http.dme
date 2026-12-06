@@ -4,11 +4,11 @@
 #define STATUS400URL "https://httpstat.us/400"
 
 /proc/execute_request(url)
-    var/id = rustutils_http_request_async(RUSTG_HTTP_METHOD_GET, url, "", list(), null)
+    var/id = rustg_http_request_async(RUSTG_HTTP_METHOD_GET, url, "", list(), null)
 
     var/r
     do
-        r = rustutils_http_check_request(id)
+        r = rustg_http_check_request(id)
         // sleep(1)
     while(r == RUSTG_JOB_NO_RESULTS_YET)
 
