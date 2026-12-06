@@ -126,7 +126,7 @@ Additional features are:
 * unzip: Function to download a .zip from a URL and unzip it to a directory.
 * worleynoise: Function that generates a type of nice looking cellular noise, more expensive than cellularnoise.
 
-SS220 features are:
+### SS220 features are:
 * regexp - A module for searching and replacing text using regular expressions, with support for caching.
 * transliteration - The module provides two functions for two-way text transliteration: cyrillic_to_latin (from Cyrillic to Latin script) and latin_to_cyrillic (the reverse, from Latin to Cyrillic script).
 * write_b64 - The write_b64 function writes text or binary data—decoded from Base64—to a file at the specified path and returns the number of bytes written.

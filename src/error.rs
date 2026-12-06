@@ -16,6 +16,7 @@ use zip::result::ZipError;
 
 pub type Result<T> = result::Result<T, Error>;
 
+#[allow(clippy::result_large_err)] // SS220 EDIT - allow large ureq::Transport error variant
 #[derive(Error, Debug)]
 pub enum Error {
     #[error("Illegal null character in string.")]
