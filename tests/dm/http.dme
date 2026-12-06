@@ -1,7 +1,7 @@
 #include "common.dm"
 
-#define STATUS200URL "https://httpstat.us/200"
-#define STATUS400URL "https://httpstat.us/400"
+#define STATUS200URL "https://ab-as-httpstatus-app1.azurewebsites.net/200"
+#define STATUS400URL "https://ab-as-httpstatus-app1.azurewebsites.net/400"
 
 /proc/execute_request(url)
     var/id = rustg_http_request_async(RUSTG_HTTP_METHOD_GET, url, "", list(), null)
