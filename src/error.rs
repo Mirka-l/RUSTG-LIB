@@ -50,6 +50,9 @@ pub enum Error {
     #[cfg(feature = "http")]
     #[error(transparent)]
     Request(#[from] Box<ureq::Error>),
+    #[cfg(feature = "http")]
+    #[error(transparent)]
+    Response(#[from] ureq::Transport), // SS220 EDIT - support ureq::Transport
     #[cfg(feature = "sound_len")]
     #[error("SoundLen error: {0}")]
     SoundLen(String),

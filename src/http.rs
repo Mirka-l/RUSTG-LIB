@@ -105,7 +105,7 @@ fn construct_request(
         "head" => HTTP_CLIENT.head(url),
         _ => HTTP_CLIENT.get(url),
     }
-    .set("User-Agent", &format!("{PKG_NAME}/{VERSION}"));
+    .set("User-Agent", &format!("{PKG_NAME}/{VERSION}"))
     .timeout(Duration::from_secs(30)); // SS220 EDIT - add timer (30 sec)
 
     let mut final_body = body.as_bytes().to_vec();
