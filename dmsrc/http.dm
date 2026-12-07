@@ -10,5 +10,5 @@
 /// This is basically just `rustg_http_request_async` if you don't care about the response.
 /// This will either return "ok" or an error, as this does not create a job.
 #define rustg_http_request_fire_and_forget(method, url, body, headers, options) RUSTG_CALL(RUST_G, "http_request_fire_and_forget")(method, url, body, headers, options)
-/proc/rustg_create_async_http_client() return CALL_LIB(RUST_G, "start_http_client")()
-/proc/rustg_close_async_http_client() return CALL_LIB(RUST_G, "shutdown_http_client")()
+/proc/rustg_create_async_http_client() return RUSTG_CALL(RUST_G, "start_http_client")()
+/proc/rustg_close_async_http_client() return RUSTG_CALL(RUST_G, "shutdown_http_client")()
