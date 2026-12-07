@@ -1,5 +1,5 @@
 use crate::{error::Result, jobs};
-use once_cell::sync::Lazy;
+use std::cell::RefCell; // ss220 EDIT - Import RefCell for thread-local HTTP_CLIENT
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::io::Write;
