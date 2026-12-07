@@ -10,7 +10,14 @@ struct UnzipPrep {
 }
 
 fn construct_unzip(url: &str, unzip_directory: &str) -> UnzipPrep {
-    let req = HTTP_CLIENT.get(url);
+    // SS220 EDIT START - Use thread-local HTTP_CLIENT
+    let req = HTTP_CLIENT.with(|cell| {
+        cell.borrow()
+            .as_ref()
+            .map(|client| client.get(url))
+            .ok_or_else(|| Error::from("HTTP client not initialized"))
+    })?;
+    // SS220 EDIT END
     let dir_copy = unzip_directory.to_string();
 
     UnzipPrep {
