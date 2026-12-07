@@ -1,6 +1,6 @@
 use crate::{error::Result, jobs};
-use std::cell::RefCell; // ss220 EDIT - Import RefCell for thread-local HTTP_CLIENT
 use serde::{Deserialize, Serialize};
+use std::cell::RefCell; // ss220 EDIT - Import RefCell for thread-local HTTP_CLIENT
 use std::collections::{BTreeMap, HashMap};
 use std::io::Write;
 use std::time::Duration;
@@ -156,7 +156,7 @@ fn construct_request(
                 })
             }
         }
-    // SS220 EDIT END
+        // SS220 EDIT END
     })
 }
 
