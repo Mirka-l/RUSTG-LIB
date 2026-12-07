@@ -15,8 +15,10 @@ struct RequestOptions {
     output_filename: Option<String>,
     #[serde(default)]
     body_filename: Option<String>,
+    /* SS220 EDIT START - Remove unused timeout_seconds field
     #[serde(default)]
     timeout_seconds: Option<u64>,
+    SS220 EDIT END*/
 }
 
 #[derive(Serialize)]
